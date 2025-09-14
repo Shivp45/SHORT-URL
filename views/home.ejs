@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Home page</h1>
+    <% if (locals.id) { %>   <%# The data which is coming from the backend is inside the locals  %>
+     <h4>URL Generated is: http://localhost:8001/<%= id %></h4>  <%# This part will be rendered on home page.  %>
+     <p>Copy and paste the URL on the browser to get the results!!</p>
+    <% } %>
+
+
+    <div>
+        <form method="POST" action="/url">
+            <label>Enter your original URL</label>
+            <input 
+            type="text"
+            name="url"     <%# We have used "url", since in backend we are extracting url from the body of the incoming request OR The user is 
+                                    gonna send url when sending a request to the server  %>
+            placeholder="http://example.com"
+            />
+            <button type="submit">Generate</button>
+        </form>
+    </div>
+
+    <div>
+        <% if (locals.urls) { %>
+         <table>
+            <thead>
+                <th>SR.NO</th>
+                <th>ShortId</th>
+                <th>Redirect</th>
+                <th>Clicks</th>
+            </thead>
+            <tbody>
+                <% urls.forEach((url, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= url.shortId %></td>
+                    <td><%= url.redirectURL %></td>
+                    <td><%= url.visitHistory.length %></td>
+                 </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } %>
+    </div>
+    
+</body>
+</html>
